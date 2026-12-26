@@ -1,0 +1,9 @@
+ccd:
+  - name: example-server
+    enabled: false
+    clients: [client-server-01]
+    options:
+      ifconfig-push: '10.8.0.10 255.255.255.0'
+      iroute: ['192.168.10.0 255.255.255.0']
+      push: ['dhcp-option DNS 192.168.10.1']
+      config: [/etc/openvpn/ccd-extra/client-server-01.conf]

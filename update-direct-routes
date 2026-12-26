@@ -1,0 +1,4 @@
+#!/bin/bash
+exec 9>/run/lock/openvpn-direct-routes.lock
+flock -n 9 || exit 1
+exec /opt/openvpn-direct-routes/venv/bin/python /etc/openvpn/scripts/direct-routes.py "$@"

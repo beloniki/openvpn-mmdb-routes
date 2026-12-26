@@ -1,0 +1,7 @@
+[Unit]
+Description=Generate OpenVPN routes from local MMDB geolocation databases
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/etc/openvpn/scripts/update-direct-routes

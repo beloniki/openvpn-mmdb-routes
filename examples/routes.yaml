@@ -1,0 +1,63 @@
+routes:
+  - name: example-site-network
+    enabled: false
+    selectors:
+      - type: site_network
+        domains: [example.com, example.org]
+
+  - name: example-site-asn
+    enabled: false
+    selectors:
+      - type: site_asn
+        domains: [example.net]
+
+  - name: documentation-asns
+    enabled: false
+    selectors:
+      - type: asn
+        values: [64496, 64497]
+
+  - name: example-organization
+    enabled: false
+    selectors:
+      - type: asn_organization
+        values: ["EXAMPLE NETWORKS"]
+        match: contains
+
+  - name: united-states
+    enabled: false
+    selectors:
+      - type: country
+        values: [US]
+
+  - name: north-america
+    enabled: false
+    selectors:
+      - type: continent
+        values: [NA]
+
+  - name: seattle
+    enabled: false
+    selectors:
+      - type: geo
+        country: US
+        city: ["Seattle"]
+        match: exact
+
+  - name: washington-state
+    enabled: false
+    selectors:
+      - type: geo
+        country: US
+        subdivision: ["WA"]
+        match: exact
+
+  - name: documentation-networks
+    enabled: false
+    selectors:
+      - type: network
+        values: [192.0.2.0/24]
+    include: [198.51.100.0/24]
+    exclude: [198.51.100.128/25]
+    gateway: net_gateway
+    enabled: true

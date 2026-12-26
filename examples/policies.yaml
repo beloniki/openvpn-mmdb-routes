@@ -1,0 +1,13 @@
+policies:
+  - name: split-client
+    enabled: false
+    clients: [client-laptop-01]
+    redirect_gateway: false
+    default_policy: vpn_gateway
+routes:
+  - name: selected-vpn
+    enabled: false
+    clients: [client-laptop-01]
+    selectors:
+      - type: network
+        values: [192.0.2.0/24, example.com]

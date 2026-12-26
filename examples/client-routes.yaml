@@ -1,0 +1,7 @@
+routes:
+  - name: client-example
+    enabled: false
+    clients: ['@office', client-laptop-01]
+    selectors:
+      - type: network
+        values: [192.0.2.0/24]
